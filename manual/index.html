@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CATULATOR: POCKET CATULATOR: a user&#x27;s guide to your cat</title>
+<meta name="description" content="POCKET CATULATOR: a user&#x27;s guide to your cat for CATULATOR, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">CATULATOR</a>
+<h1>POCKET CATULATOR: a user's guide to your cat</h1>
+<p>The POCKET CATULATOR turns the M-VAVE FM-1 into a cat: it miaows, purrs, chirps, yowls, growls and hisses, and does nothing else. You don't adjust it like a synth. You feed it, scratch it, let it push things off a shelf, choose which room it is in, and decide what breed it is.</p>
+<div class="figs"><figure class="shot"><img src="img/food.png" alt="The FOOD screen as the POCKET CATULATOR starts: two tins, two bowls, and a ginger cat called BISCUIT sitting beside them" loading="lazy"><figcaption>The FOOD screen as the POCKET CATULATOR starts: two tins, two bowls, and a ginger cat called BISCUIT sitting beside them</figcaption></figure></div>
+<p><em>This is what you see when you switch on. The cat is BISCUIT. Its name is bottom left; what it will say when you press a key (MIAOW) is bottom right.</em></p>
+<div class="callout"><p>It was called MOGGY while it was being made; a moggy is now what a cat is until you choose a breed. Every picture here is from the simulator. The version before the breeds has run on a real FM-1; this one has not yet. See "What to know" at the end.</p></div>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2>
+<ol><li><a href="#s1">Which control does what</a></li><li><a href="#s2">Playing</a></li><li><a href="#s3">FOOD</a></li><li><a href="#s4">SCRATCH</a></li><li><a href="#s5">SHELF</a></li><li><a href="#s6">ROOM</a></li><li><a href="#s7">The breeds</a></li><li><a href="#s8">Meet the cats</a></li><li><a href="#s9">The sounds, and how to get each</a></li><li><a href="#s10">Saving, and what survives switching off</a></li><li><a href="#s11">MIDI in</a></li><li><a href="#s12">For people who want the synth words</a></li><li><a href="#s13">What to know</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>Which control does what</h2>
+<p>The words printed on the FM-1 belong to another instrument. Ignore them. This is what the controls do here.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Which control does what (On the FM-1, In the POCKET CATULATOR)"><table><thead><tr><th>On the FM-1</th><th>In the POCKET CATULATOR</th></tr></thead><tbody><tr><td>The 27 keys</td><td>Play the cat, in tune.</td></tr><tr><td><strong>FX</strong>, <strong>SEL</strong>, <strong>ENV</strong>, <strong>LFO</strong> (the four buttons in a row)</td><td>The four screens: FOOD, SCRATCH, SHELF, ROOM. The button of the screen you are on is lit.</td></tr><tr><td><strong>SELECT</strong> knob</td><td>Also steps through the four screens, round and round.</td></tr><tr><td><strong>PRESET</strong> knob</td><td>Picks one of the eight cats.</td></tr><tr><td><strong>ALGO</strong> knob</td><td>The knob called <strong>A</strong> on the screen.</td></tr><tr><td><strong>K1</strong>, <strong>K2</strong>, <strong>K3</strong>, <strong>K4</strong> knobs</td><td>The knobs called <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>4</strong> on the screen.</td></tr><tr><td><strong>OCT−</strong>, <strong>OCT+</strong></td><td>Downstairs and upstairs. Every key plays an octave lower or higher, up to two floors each way.</td></tr><tr><td><strong>SAVE</strong></td><td>The cat remembers how you left it. The button is lit while there is something to remember.</td></tr><tr><td><strong>PLAY</strong></td><td>The cat gets the zoomies and plays by itself for about 20 seconds.</td></tr><tr><td><strong>HOME</strong></td><td><strong>NO! BAD CAT.</strong> Everything goes back on the shelf and the cat goes quiet.</td></tr><tr><td><strong>REC</strong>, held down</td><td>Shows how hard the FM-1 is working, as a percentage, and how many cats are sounding.</td></tr><tr><td><strong>MASTER</strong></td><td>Volume.</td></tr><tr><td>EDIT, GLO, ARP, SEQ</td><td>Nothing. The cat ignores them, as cats do.</td></tr></tbody></table></div>
+<p>On every screen, a small yellow square with <strong>A</strong>, <strong>1</strong>, <strong>2</strong>, <strong>3</strong> or <strong>4</strong> in it sits beside the thing that knob changes. If you forget everything else in this guide, turn the knob in the yellow square and watch.</p>
+<p>When you turn a knob, the bottom of the screen tells you what happened for a moment, then goes back to the cat's name.</p>
+<hr>
+<h2 id="s2"><span class="num">2</span>Playing</h2>
+<p>Press a key. The cat says whatever is written bottom right.</p>
+<div class="figs"><figure class="shot"><img src="img/food-miaow.png" alt="The FOOD screen while a key is held: the cat&#x27;s mouth is wide open" loading="lazy"><figcaption>The FOOD screen while a key is held: the cat's mouth is wide open</figcaption></figure></div>
+<p><em>A key is held. Look at the cat's mouth: it opens with the sound and closes when you let go.</em></p>
+<ul><li><strong>The keys are in tune.</strong> Play a melody and the cat sings it.</li><li><strong>Press harder for a more insistent cat.</strong> A key that lands hard is louder and brighter, and the mouth opens wider.</li><li><strong>Six cats can sound at once.</strong> Hold a chord. A seventh key takes over the oldest one.</li><li><strong>A quick tap still gives a whole small miaow.</strong> The cat finishes what it started.</li></ul>
+<p>The drawn cat always shows what you hear. Its eyes shut and hearts float up when it purrs. Its ears go flat and its fur stands up when it hisses. It stares up and to the left when it chirps, because that is where the bird is. Leave it alone for a while and it looks bored.</p>
+<p><strong>Upstairs and downstairs.</strong> OCT+ takes every key up an octave, OCT− down. You can go two floors each way.</p>
+<div class="figs"><figure class="shot"><img src="img/upstairs.png" alt="The bottom of the screen reads UPSTAIRS 1 after OCT+ was pressed" loading="lazy"><figcaption>The bottom of the screen reads UPSTAIRS 1 after OCT+ was pressed</figcaption></figure></div>
+<p><em>OCT+ was just pressed. Look at the bottom line: UPSTAIRS 1. Back in the middle it says GROUND FLOOR.</em></p>
+<p><strong>The zoomies.</strong> Press PLAY and the cat shows off by itself: a few miaows, a bird at the window, the shelf, some purring, and a belly rub that goes wrong. It flips through the screens as it goes. Any key, any knob, or PLAY again stops it, and everything is put back as you had it. (The knob that stops it does nothing else that time.)</p>
+<div class="figs"><figure class="shot"><img src="img/play.png" alt="The SCRATCH screen during PLAY: the bottom line reads BISCUIT HAS THE ZOOMIES and the cat is miaowing" loading="lazy"><figcaption>The SCRATCH screen during PLAY: the bottom line reads BISCUIT HAS THE ZOOMIES and the cat is miaowing</figcaption></figure></div>
+<p><em>PLAY is running. Look at the bottom line, and at the screen name at the top: the cat has moved to SCRATCH by itself.</em></p>
+<hr>
+<h2 id="s3"><span class="num">3</span>FOOD</h2>
+<p>Press <strong>FX</strong>. This screen decides the cat's voice: who is eating, what, and how much.</p>
+<div class="figs"><figure class="shot"><img src="img/food.png" alt="The FOOD screen: tin 1 TUNA CHUNKS, tin 3 CHICKEN IN JELLY, five blue dots over the left bowl, none over the right" loading="lazy"><figcaption>The FOOD screen: tin 1 TUNA CHUNKS, tin 3 CHICKEN IN JELLY, five blue dots over the left bowl, none over the right</figcaption></figure></div>
+<p><em>Look at the yellow squares. A is who is eating. 1 and 3 are the tins. 2 and 4 are the bowls. The row of dots above each bowl counts its spoonfuls.</em></p>
+<ol><li><strong>Turn A to choose who is eating.</strong> There are four, round and round.</li><li><strong>Turn 1 to choose the left tin.</strong> There are six. Each one is a different tone of voice.</li><li><strong>Turn 2 to spoon it into the left bowl</strong>, from 0 to 8 spoonfuls. More food means a louder, fuller cat.</li><li><strong>Turn 3 and 4 for the right tin and bowl</strong>, if you want two flavours at once.</li></ol>
+<h3 id="who-is-eating-a">Who is eating (A)</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/food-who-kitten.png" alt="FOOD with KITTEN IS EATING: a small cat" loading="lazy"><figcaption>FOOD with KITTEN IS EATING: a small cat</figcaption></figure></div>
+<p><em>KITTEN. Small cat, small voice: an octave higher, quick and breathy.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-tuna.png" alt="FOOD with HOUSE CAT IS EATING: a medium cat" loading="lazy"><figcaption>FOOD with HOUSE CAT IS EATING: a medium cat</figcaption></figure></div>
+<p><em>HOUSE CAT. The ordinary cat. It sings exactly the key you press.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-who-tom.png" alt="FOOD with BIG TOM IS EATING: a large cat" loading="lazy"><figcaption>FOOD with BIG TOM IS EATING: a large cat</figcaption></figure></div>
+<p><em>BIG TOM. Look how much floor he takes up. An octave lower, slower, rougher.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-who-5am.png" alt="FOOD with 5 AM IS EATING" loading="lazy"><figcaption>FOOD with 5 AM IS EATING</figcaption></figure></div>
+<p><em>5 AM. The same size as a house cat, and far more determined. Slow, loud, and it does not stop while you hold the key.</em></p>
+<p>&lt;/div&gt;</p>
+<h3 id="the-six-tins-1-and-3">The six tins (1 and 3)</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-tuna.png" alt="The left tin is TUNA CHUNKS, blue" loading="lazy"><figcaption>The left tin is TUNA CHUNKS, blue</figcaption></figure></div>
+<p><em>TUNA CHUNKS. Plain and bright. The everyday miaow.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-chicken.png" alt="The left tin is CHICKEN IN JELLY, yellow" loading="lazy"><figcaption>The left tin is CHICKEN IN JELLY, yellow</figcaption></figure></div>
+<p><em>CHICKEN IN JELLY. Soft and round, with more breath in it.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-salmon.png" alt="The left tin is SALMON PATE, pink" loading="lazy"><figcaption>The left tin is SALMON PATE, pink</figcaption></figure></div>
+<p><em>SALMON PATE. Pinched and nasal. A cat with opinions.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-mystery.png" alt="The left tin is MYSTERY MEAT, purple" loading="lazy"><figcaption>The left tin is MYSTERY MEAT, purple</figcaption></figure></div>
+<p><em>MYSTERY MEAT. Dark and hollow, a bit rough, with a low shadow under the voice.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-biscuits.png" alt="The left tin is CRUNCHY BISCUITS, brown, and the bowl has biscuits in it" loading="lazy"><figcaption>The left tin is CRUNCHY BISCUITS, brown, and the bowl has biscuits in it</figcaption></figure></div>
+<p><em>CRUNCHY BISCUITS. Bright and gritty. Look in the bowl: biscuits.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-tin-milk.png" alt="The left tin is TOP OF THE MILK, white" loading="lazy"><figcaption>The left tin is TOP OF THE MILK, white</figcaption></figure></div>
+<p><em>TOP OF THE MILK. Smooth and nearly pure. The politest voice in the cupboard.</em></p>
+<p>&lt;/div&gt;</p>
+<p>In each picture, look at the left tin, the colour of the dots, and what is in the left bowl: they change together.</p>
+<h3 id="the-bowls-2-and-4">The bowls (2 and 4)</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/food-bowls-empty.png" alt="Both bowls empty: no dots lit, and the cat stares at the bowls" loading="lazy"><figcaption>Both bowls empty: no dots lit, and the cat stares at the bowls</figcaption></figure></div>
+<p><em>Both bowls empty. The cat stares at them. It still sounds when you play, but thin and quiet.</em></p>
+<div class="figs"><figure class="shot"><img src="img/food-bowls-full.png" alt="Both bowls full: eight blue dots and eight pink dots, food heaped in both bowls" loading="lazy"><figcaption>Both bowls full: eight blue dots and eight pink dots, food heaped in both bowls</figcaption></figure></div>
+<p><em>Both bowls full, tuna on the left and salmon on the right. This is the loudest, fullest cat.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Food in one bowl:</strong> you hear that tin.</li><li><strong>Food in both bowls:</strong> you hear a mix of the two tins, in proportion to the spoonfuls. A second voice also joins in, very slightly out of tune with the first, so the sound is thicker and wavers slowly.</li><li><strong>A dot after the cat's name</strong> at the bottom means you have changed something and not saved it yet.</li></ul>
+<hr>
+<h2 id="s4"><span class="num">4</span>SCRATCH</h2>
+<p>Press <strong>SEL</strong>. The cat lies on a rug. This screen decides <strong>what the cat says</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/scratch.png" alt="The SCRATCH screen: a cat on its side on a rug, a hand on its back, five places named around it" loading="lazy"><figcaption>The SCRATCH screen: a cat on its side on a rug, a hand on its back, five places named around it</figcaption></figure></div>
+<p><em>Look for the hand. It is on the cat's BACK, and BACK is lit at the top. The bottom right says what a key will do: MIAOW.</em></p>
+<p>There are five places to put your hand, one per knob. <strong>Where your hand is decides the sound.</strong></p>
+<ol><li><strong>Turn a place's knob one click.</strong> Your hand moves there. Nothing else changes yet.</li><li><strong>Keep turning.</strong> Now you are setting how much, from 0 to 15. The little bar under the name shows it.</li><li><strong>Press a key</strong> to hear what the cat thinks of it.</li></ol>
+<div class="table" tabindex="0" role="region" aria-label="Table: SCRATCH (Knob, Place, The cat says)"><table><thead><tr><th>Knob</th><th>Place</th><th>The cat says</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>CHIN</td><td>PURR</td></tr><tr><td><strong>2</strong></td><td>EARS</td><td>CHIRP (0 to 4), then TRILL (5 to 10), then CHATTER (11 to 15)</td></tr><tr><td><strong>3</strong></td><td>BACK</td><td>MIAOW</td></tr><tr><td><strong>4</strong></td><td>TAIL</td><td>YOWL</td></tr><tr><td><strong>A</strong></td><td>BELLY</td><td>ASKING (0 to 7). Past the red line: GROWL (8 to 10), HISS (11 to 13), SPIT (14 and 15)</td></tr></tbody></table></div>
+<p>These numbers are a moggy's. Other breeds have the red line somewhere else and chatter sooner or later: see "The breeds".</p>
+<h3 id="back-the-miaow">Back: the miaow</h3>
+<div class="figs"><figure class="shot"><img src="img/scratch-back-miaow.png" alt="SCRATCH with the hand on the back and a key held: the cat&#x27;s mouth is open" loading="lazy"><figcaption>SCRATCH with the hand on the back and a key held: the cat's mouth is open</figcaption></figure></div>
+<p><em>A key is held with the hand on the BACK. Look at the mouth.</em></p>
+<p>The miaow goes "m-ee-ah-oo": the mouth opens and closes over the note. It starts a little low, arrives at your key as the mouth opens, and falls away when you let go. Turn <strong>3</strong> up for a longer, more drawn-out miaow.</p>
+<h3 id="chin-the-purr">Chin: the purr</h3>
+<div class="figs"><figure class="shot"><img src="img/scratch-chin-purr.png" alt="SCRATCH with the hand under the chin: the cat&#x27;s eyes are shut in a smile and hearts float above it" loading="lazy"><figcaption>SCRATCH with the hand under the chin: the cat's eyes are shut in a smile and hearts float above it</figcaption></figure></div>
+<p><em>A key is held with the hand under the CHIN. Look at the eyes and the hearts. The bottom line says CHIN PURR.</em></p>
+<p>The purr lasts as long as you hold the key, breathing in and out. Higher keys give a smaller-chested purr, lower keys a deeper one. Turn <strong>1</strong> up for a louder, slightly slower purr. Hold three keys for three cats on one lap.</p>
+<h3 id="ears-the-bird-noises">Ears: the bird noises</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/scratch-ears-chirp.png" alt="SCRATCH with the hand on the ears and the EARS bar short: CHIRP" loading="lazy"><figcaption>SCRATCH with the hand on the ears and the EARS bar short: CHIRP</figcaption></figure></div>
+<p><em>EARS turned low: CHIRP. A short rising "ek!". It is over by itself, even if you hold the key.</em></p>
+<div class="figs"><figure class="shot"><img src="img/scratch-ears-trill.png" alt="SCRATCH with the EARS bar half way: TRILL" loading="lazy"><figcaption>SCRATCH with the EARS bar half way: TRILL</figcaption></figure></div>
+<p><em>EARS in the middle: TRILL. A rolled "prrrp" that lasts as long as the key, and lifts at the end like a question.</em></p>
+<div class="figs"><figure class="shot"><img src="img/scratch-ears-chatter.png" alt="SCRATCH with the EARS bar nearly full: CHATTER" loading="lazy"><figcaption>SCRATCH with the EARS bar nearly full: CHATTER</figcaption></figure></div>
+<p><em>EARS turned high: CHATTER. The teeth-clicking noise a cat makes at a bird it cannot reach.</em></p>
+<p>&lt;/div&gt;</p>
+<p>In all three, look at the wide eyes and the pricked ears, and at how long the EARS bar is.</p>
+<h3 id="tail-the-yowl">Tail: the yowl</h3>
+<div class="figs"><figure class="shot"><img src="img/scratch-tail-yowl.png" alt="SCRATCH with the hand at the base of the tail: the cat&#x27;s mouth is open" loading="lazy"><figcaption>SCRATCH with the hand at the base of the tail: the cat's mouth is open</figcaption></figure></div>
+<p><em>The hand is at the base of the TAIL. The bottom line says TAIL YOWL.</em></p>
+<p>The yowl climbs slowly up to your key and wails there. Turn <strong>4</strong> up for a rougher, wobblier one. Best played low and at night.</p>
+<h3 id="belly-the-trap">Belly: the trap</h3>
+<p>The belly bar has a <strong>red line</strong>, half way along for a moggy. Every cat owner knows what it means.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/scratch-belly-asking.png" alt="SCRATCH with the hand on the belly, the bar short of the red line: eyes shut, hearts" loading="lazy"><figcaption>SCRATCH with the hand on the belly, the bar short of the red line: eyes shut, hearts</figcaption></figure></div>
+<p><em>Before the line: ASKING. A purr with a little cry inside it, the sound of a cat who would like its dinner. Eyes shut, hearts.</em></p>
+<div class="figs"><figure class="shot"><img src="img/scratch-belly-line.png" alt="SCRATCH with the belly bar just on the red line and no key pressed: flat ears, narrowed eyes, claws out" loading="lazy"><figcaption>SCRATCH with the belly bar just on the red line and no key pressed: flat ears, narrowed eyes, claws out</figcaption></figure></div>
+<p><em>On the line, before you even press a key. Look at the ears, the eyes and the claws. It is watching your hand.</em></p>
+<div class="figs"><figure class="shot"><img src="img/scratch-belly-growl.png" alt="SCRATCH, belly bar just past the red line, key held: GROWL" loading="lazy"><figcaption>SCRATCH, belly bar just past the red line, key held: GROWL</figcaption></figure></div>
+<p><em>Just past the line: GROWL. Very low and rough. The part of the bar past the line has turned red.</em></p>
+<div class="figs"><figure class="shot"><img src="img/scratch-belly-hiss.png" alt="SCRATCH, belly bar well past the red line, key held: fur standing up, fangs, HISS" loading="lazy"><figcaption>SCRATCH, belly bar well past the red line, key held: fur standing up, fangs, HISS</figcaption></figure></div>
+<p><em>Further: HISS. Look at the fur standing up along its back, and the fangs.</em></p>
+<div class="figs"><figure class="shot"><img src="img/scratch-belly-spit.png" alt="SCRATCH, belly bar full, key held: SPIT" loading="lazy"><figcaption>SCRATCH, belly bar full, key held: SPIT</figcaption></figure></div>
+<p><em>All the way: SPIT. It starts with a burst, and when you let go of the key, it bites.</em></p>
+<p>&lt;/div&gt;</p>
+<p>If you hold a key and turn <strong>A</strong> across the red line, the purr turns into a growl and then a hiss under your finger. A mod wheel does the same (see MIDI in).</p>
+<hr>
+<h2 id="s5"><span class="num">5</span>SHELF</h2>
+<p>Press <strong>ENV</strong>. Five things stand on a shelf, and the cat is sitting at the end of it. You know how this goes.</p>
+<div class="figs"><figure class="shot"><img src="img/shelf.png" alt="The SHELF screen: a phone, a mug, a plant, keys and a glass on a shelf, the cat at the right-hand end" loading="lazy"><figcaption>The SHELF screen: a phone, a mug, a plant, keys and a glass on a shelf, the cat at the right-hand end</figcaption></figure></div>
+<p><em>Left to right: PHONE (knob A), MUG (1), PLANT (2), KEYS (3), GLASS (4). The yellow squares under the shelf say which knob pushes which thing.</em></p>
+<ol><li><strong>Turn a thing's knob to the right.</strong> Each click is one push towards the edge. The top line names the thing and says how it is doing.</li><li><strong>Three pushes and it is NEARLY... there.</strong> It wobbles. Turn left now to pull it back to safety.</li><li><strong>The fourth push sends it over.</strong> It falls, it crashes, and it stays on the floor. (Four is a moggy's number. A Bengal needs two pushes and a Persian six: see "The breeds".)</li><li><strong>While it is on the floor, it changes every sound the cat makes.</strong> Each thing does something different.</li><li><strong>To tidy up, press HOME</strong> (see below), or wait: someone picks each thing up after 30 seconds.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/shelf-nearly.png" alt="SHELF with the mug pushed forward: the top line reads MUG NEAR THE EDGE and the bottom line MUG NEARLY..." loading="lazy"><figcaption>SHELF with the mug pushed forward: the top line reads MUG NEAR THE EDGE and the bottom line MUG NEARLY...</figcaption></figure></div>
+<p><em>Three pushes in. Look at the mug: it has moved forward off the others' line. One more click.</em></p>
+<h3 id="each-thing-falling-and-fallen">Each thing, falling and fallen</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/shelf-fall-mug.png" alt="The mug in mid-air below the shelf" loading="lazy"><figcaption>The mug in mid-air below the shelf</figcaption></figure></div>
+<p><em>The MUG, mid-fall. The cat watches it go.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-floor-mug.png" alt="The mug in pieces in a puddle of tea on the floor" loading="lazy"><figcaption>The mug in pieces in a puddle of tea on the floor</figcaption></figure></div>
+<p><em>SPILT TEA. A clunk and ringing china. While it lies there the cat sounds hot and overdriven.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-fall-plant.png" alt="The plant in mid-air below the shelf" loading="lazy"><figcaption>The plant in mid-air below the shelf</figcaption></figure></div>
+<p><em>The PLANT, mid-fall.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-floor-plant.png" alt="The plant pot on its side with soil and leaves on the floor" loading="lazy"><figcaption>The plant pot on its side with soil and leaves on the floor</figcaption></figure></div>
+<p><em>SOIL EVERYWHERE. A thud and a scatter. The cat's voice goes gritty and coarse.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-fall-keys.png" alt="The keys in mid-air below the shelf" loading="lazy"><figcaption>The keys in mid-air below the shelf</figcaption></figure></div>
+<p><em>The KEYS, mid-fall.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-floor-keys.png" alt="The keys flat on the floor" loading="lazy"><figcaption>The keys flat on the floor</figcaption></figure></div>
+<p><em>JANGLE. They bounce. Every sound the cat makes now has a metal ring to it.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-fall-glass.png" alt="The glass in mid-air below the shelf" loading="lazy"><figcaption>The glass in mid-air below the shelf</figcaption></figure></div>
+<p><em>The GLASS, mid-fall.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-floor-glass.png" alt="Shards of glass in a puddle of water on the floor" loading="lazy"><figcaption>Shards of glass in a puddle of water on the floor</figcaption></figure></div>
+<p><em>SHARDS. It shatters and the bits keep tinkling. The cat now has a thin echo that repeats.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-fall-phone.png" alt="The phone in mid-air below the shelf" loading="lazy"><figcaption>The phone in mid-air below the shelf</figcaption></figure></div>
+<p><em>The PHONE, mid-fall.</em></p>
+<div class="figs"><figure class="shot"><img src="img/shelf-floor-phone.png" alt="The phone face down on the floor with a cracked screen" loading="lazy"><figcaption>The phone face down on the floor with a cracked screen</figcaption></figure></div>
+<p><em>CRACKED CALL. A plastic clack, then it buzzes twice on the floor. The cat sounds as if it is on the phone.</em></p>
+<p>&lt;/div&gt;</p>
+<p>In the "fallen" pictures, look at the yellow square under the empty space: it has gone grey. That knob does nothing until the thing is back.</p>
+<p>You can have several things on the floor at once, and their effects pile up.</p>
+<div class="figs"><figure class="shot"><img src="img/shelf-floor-all.png" alt="SHELF with all five things in a heap on the floor and the shelf empty" loading="lazy"><figcaption>SHELF with all five things in a heap on the floor and the shelf empty</figcaption></figure></div>
+<p><em>Everything on the floor. The shelf is bare, all five squares are grey, and the cat looks pleased with itself.</em></p>
+<h3 id="telling-the-cat-off">Telling the cat off</h3>
+<p>Press <strong>HOME</strong>.</p>
+<div class="figs"><figure class="shot"><img src="img/shelf-told-off.png" alt="SHELF just after HOME: everything back on the shelf, the cat&#x27;s ears flat, the bottom line reads NO! BAD CAT" loading="lazy"><figcaption>SHELF just after HOME: everything back on the shelf, the cat's ears flat, the bottom line reads NO! BAD CAT</figcaption></figure></div>
+<p><em>NO! BAD CAT. Everything is back on the shelf at once. Look at the cat's ears. It is sorry for about a second and a half.</em></p>
+<p>HOME also stops every sound, on any screen. The shelf is the same for all eight cats and is never saved.</p>
+<hr>
+<h2 id="s6"><span class="num">6</span>ROOM</h2>
+<p>Press <strong>LFO</strong>. This screen decides where the cat is, how far away, whether there is a door in the way, and what kind of cat it is.</p>
+<div class="figs"><figure class="shot"><img src="img/room-lap.png" alt="The ROOM screen: the cat sitting on a person&#x27;s lap in an armchair, a door at the right, and along the bottom the FAR bar and the breed, MOGGY" loading="lazy"><figcaption>The ROOM screen: the cat sitting on a person's lap in an armchair, a door at the right, and along the bottom the FAR bar and the breed, MOGGY</figcaption></figure></div>
+<p><em>ON YOUR LAP. Knob 1 is the room (named top left), knob 2 is how FAR (the bar bottom left), knob 3 is the DOOR (on the right), and knob A is the breed (bottom middle).</em></p>
+<ol><li><strong>Turn 1 to move the cat.</strong> There are five places, round and round.</li><li><strong>Turn 2 to send it further off</strong>, from 0 (right here) to 8 (miles away).</li><li><strong>Turn 3 to close the door</strong>, from 0 (wide open) to 8 (shut).</li><li><strong>Turn A to change its breed.</strong> There are seven. They have a section of their own, next.</li></ol>
+<h3 id="the-five-places-1">The five places (1)</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/room-lap.png" alt="The cat on a lap in an armchair" loading="lazy"><figcaption>The cat on a lap in an armchair</figcaption></figure></div>
+<p><em>ON YOUR LAP. Close and plain. No echo at all.</em></p>
+<div class="figs"><figure class="shot"><img src="img/room-box.png" alt="The cat&#x27;s head poking out of a cardboard box marked THIS WAY UP" loading="lazy"><figcaption>The cat's head poking out of a cardboard box marked THIS WAY UP</figcaption></figure></div>
+<p><em>CARDBOARD BOX. A short, hollow, boxy ring. If it fits, it sits.</em></p>
+<div class="figs"><figure class="shot"><img src="img/room-bath.png" alt="The cat sitting in a bath in a tiled bathroom, a tap dripping" loading="lazy"><figcaption>The cat sitting in a bath in a tiled bathroom, a tap dripping</figcaption></figure></div>
+<p><em>BATHROOM. Tiles: a bright echo that lasts about a second.</em></p>
+<div class="figs"><figure class="shot"><img src="img/room-hall.png" alt="A dark hallway with a moon in a far window and a black cat shape with glowing eyes" loading="lazy"><figcaption>A dark hallway with a moon in a far window and a black cat shape with glowing eyes</figcaption></figure></div>
+<p><em>HALLWAY AT NIGHT. A long dark echo, about two seconds, with one bounce off the far wall. Look: only the eyes.</em></p>
+<div class="figs"><figure class="shot"><img src="img/room-duvet.png" alt="A bed with the cat&#x27;s head on the pillow and the rest of it a lump under a spotted duvet, tail sticking out" loading="lazy"><figcaption>A bed with the cat's head on the pillow and the rest of it a lump under a spotted duvet, tail sticking out</figcaption></figure></div>
+<p><em>UNDER THE DUVET. Muffled, with nothing ringing. Look for the tail at the far end.</em></p>
+<p>&lt;/div&gt;</p>
+<h3 id="how-far-2">How far (2)</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/room-near.png" alt="BATHROOM with the FAR bar empty: a big cat in the bath" loading="lazy"><figcaption>BATHROOM with the FAR bar empty: a big cat in the bath</figcaption></figure></div>
+<p><em>FAR at 0: RIGHT HERE. A big cat, a clear voice.</em></p>
+<div class="figs"><figure class="shot"><img src="img/room-far.png" alt="BATHROOM with the FAR bar full: a tiny cat just visible over the bath&#x27;s edge" loading="lazy"><figcaption>BATHROOM with the FAR bar full: a tiny cat just visible over the bath's edge</figcaption></figure></div>
+<p><em>FAR at 8: MILES AWAY. Look how small the cat is. Quieter, and much more of the room in the sound.</em></p>
+<p>&lt;/div&gt;</p>
+<h3 id="the-door-3">The door (3)</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/room-door-ajar.png" alt="ON YOUR LAP with the door half closed" loading="lazy"><figcaption>ON YOUR LAP with the door half closed</figcaption></figure></div>
+<p><em>The door AJAR (4 of 8). A bit duller, a bit quieter.</em></p>
+<div class="figs"><figure class="shot"><img src="img/room-door-shut.png" alt="ON YOUR LAP with the door shut" loading="lazy"><figcaption>ON YOUR LAP with the door shut</figcaption></figure></div>
+<p><em>The door SHUT. The cat is on the other side of it now, as far as your ears are concerned: dull and quiet.</em></p>
+<p>&lt;/div&gt;</p>
+<hr>
+<h2 id="s7"><span class="num">7</span>The breeds</h2>
+<p>On the <strong>ROOM</strong> screen, turn <strong>A</strong>. The cat changes breed in front of you, and the bottom of the screen says which.</p>
+<div class="figs"><figure class="shot"><img src="img/breed-pick.png" alt="The ROOM screen just after knob A was turned: the bottom line reads WHAT KIND SIAMESE and the cat has tall ears, blue eyes and a dark mask" loading="lazy"><figcaption>The ROOM screen just after knob A was turned: the bottom line reads WHAT KIND SIAMESE and the cat has tall ears, blue eyes and a dark mask</figcaption></figure></div>
+<p><em>Knob A was just turned one click. Look at the bottom line, at the yellow A beside SIAMESE, and at the cat.</em></p>
+<ol><li><strong>Press LFO</strong> for the ROOM screen.</li><li><strong>Turn A.</strong> Seven breeds, round and round: MOGGY, SIAMESE, MAINE COON, PERSIAN, RAGDOLL, BENGAL, SPHYNX.</li><li><strong>Go back to any screen and play.</strong> The breed's name stays beside the cat's name at the bottom, in small letters. A moggy shows nothing there.</li><li><strong>Press SAVE</strong> if this cat should stay that breed.</li></ol>
+<p>A breed is not a costume. Each one has its own voice, and its own temper: where the red line on the belly is, how keen it is on the shelf, how much it eats. The breed sits beside WHO IS EATING on the FOOD screen: you can have a Siamese kitten or a Sphynx at 5 AM. Every key is still in tune, whatever the breed.</p>
+<p>Each breed below is BISCUIT, twice: sitting, and on its side on the SCRATCH screen.</p>
+<h3 id="moggy">MOGGY</h3>
+<div class="figs"><figure class="shot"><img src="img/breed-moggy.png" alt="BISCUIT as a moggy on a lap: an ordinary ginger tabby" loading="lazy"><figcaption>BISCUIT as a moggy on a lap: an ordinary ginger tabby</figcaption></figure></div>
+<p><em>MOGGY. Look at the bottom of the picture: A, MOGGY. No breed is written beside BISCUIT's name.</em></p>
+<p>The ordinary cat, and the one every other section of this guide describes. Red line at 8, four pushes to clear a thing off the shelf, eight spoonfuls to fill it.</p>
+<h3 id="siamese">SIAMESE</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-siamese.png" alt="BISCUIT as a Siamese: tall wide ears, a narrow face with a dark mask, blue eyes, dark paws, a thin tail" loading="lazy"><figcaption>BISCUIT as a Siamese: tall wide ears, a narrow face with a dark mask, blue eyes, dark paws, a thin tail</figcaption></figure></div>
+<p><em>SIAMESE. Look at the ears, the mask, the blue eyes and the thin tail.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-siamese-scratch.png" alt="The Siamese on its side on the SCRATCH screen: the belly&#x27;s red line is one step earlier" loading="lazy"><figcaption>The Siamese on its side on the SCRATCH screen: the belly's red line is one step earlier</figcaption></figure></div>
+<p><em>On the rug. Look at the BELLY bar bottom middle: the red line is at 7.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Voice:</strong> loud, bright and through the nose. Its miaow is half as long again as a moggy's and swoops further up to the note and further down from it.</li><li><strong>It has the last word.</strong> Let go of a key and, a moment later, it miaows again by itself, a little quieter.</li><li><strong>Temper:</strong> touchy. The red line is at 7. Three pushes and a thing is off the shelf.</li></ul>
+<h3 id="maine-coon">MAINE COON</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-coon.png" alt="BISCUIT as a Maine Coon: tufted ears, a white ruff under the chin, a wide body and a very thick tail" loading="lazy"><figcaption>BISCUIT as a Maine Coon: tufted ears, a white ruff under the chin, a wide body and a very thick tail</figcaption></figure></div>
+<p><em>MAINE COON. Look at the tufts on the ears, the ruff under the chin, and the tail. Bottom right says CHIRRUP, not MIAOW.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-coon-chirrup.png" alt="The Maine Coon on its side with its mouth open and a key held: the bottom line reads CHIRRUP" loading="lazy"><figcaption>The Maine Coon on its side with its mouth open and a key held: the bottom line reads CHIRRUP</figcaption></figure></div>
+<p><em>A key is held with the hand on the BACK. This is the chirrup. Look at the long fur along its back.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Voice:</strong> a very big cat with a small voice. It does not miaow: with your hand on its BACK it gives a <strong>CHIRRUP</strong>, which starts rolled ("prrr-") and ends going <em>up</em> where a miaow goes down.</li><li><strong>A deep purr:</strong> slower, lower in the chest and louder than a moggy's.</li><li><strong>It trills at anything.</strong> On the EARS the trill starts at 3 (a moggy's at 5) and it hardly ever chatters (13 up).</li><li><strong>Temper:</strong> patient. The red line is at 10, and it never spits. It eats for two: eleven spoonfuls to fill it, so the same bowl sounds thinner.</li></ul>
+<h3 id="persian">PERSIAN</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-persian.png" alt="BISCUIT as a Persian: small low ears, a wide flat face with the mouth turned down, fur sticking out all round" loading="lazy"><figcaption>BISCUIT as a Persian: small low ears, a wide flat face with the mouth turned down, fur sticking out all round</figcaption></figure></div>
+<p><em>PERSIAN. Look at the small ears, the flat face and the mouth. It is not cross. That is its face.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-persian-shelf.png" alt="The SHELF with the mug hanging well off the edge after five pushes, still not fallen" loading="lazy"><figcaption>The SHELF with the mug hanging well off the edge after five pushes, still not fallen</figcaption></figure></div>
+<p><em>Five pushes, and the mug is still there. Look how far over it is. A Persian needs six.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Voice:</strong> quiet, breathy and slow, with little rise and fall. About two thirds as loud as a moggy.</li><li><strong>Temper:</strong> cannot be bothered. Six pushes to get a thing off the shelf, and it lands softly. The red line is at 9.</li><li><strong>It picks at its food:</strong> five spoonfuls are as good as a full bowl.</li></ul>
+<h3 id="ragdoll">RAGDOLL</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-ragdoll.png" alt="BISCUIT as a Ragdoll: a dark mask with a white stripe up the nose, blue half-shut eyes, white paws, thick fur" loading="lazy"><figcaption>BISCUIT as a Ragdoll: a dark mask with a white stripe up the nose, blue half-shut eyes, white paws, thick fur</figcaption></figure></div>
+<p><em>RAGDOLL. Look at the white blaze up its nose, the white mitts, and the eyes: left alone, it is half asleep.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-ragdoll-belly.png" alt="The Ragdoll on its side with the hand on its belly and the bar nearly full: eyes shut, hearts, and the bottom line still says ASKING" loading="lazy"><figcaption>The Ragdoll on its side with the hand on its belly and the bar nearly full: eyes shut, hearts, and the bottom line still says ASKING</figcaption></figure></div>
+<p><em>The belly, scratched to 13, with a key held. Look at the red line: it is nearly off the end of the bar. Still purring.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Voice:</strong> soft and a little breathy, with a big slow purr.</li><li><strong>Temper:</strong> it goes floppy. The red line is at 14, so you have to try very hard to upset it, and even then it only growls. It never hisses and never spits. Five pushes for the shelf.</li></ul>
+<h3 id="bengal">BENGAL</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-bengal.png" alt="BISCUIT as a Bengal: a slim cat with spots down its sides" loading="lazy"><figcaption>BISCUIT as a Bengal: a slim cat with spots down its sides</figcaption></figure></div>
+<p><em>BENGAL. Look at the spots.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-bengal-belly.png" alt="The Bengal on its side, belly bar only a third full and already past the red line: flat ears, fangs, claws out, GROWL" loading="lazy"><figcaption>The Bengal on its side, belly bar only a third full and already past the red line: flat ears, fangs, claws out, GROWL</figcaption></figure></div>
+<p><em>The belly at 5, where a moggy is still asking nicely. Look at the red line, the ears and the claws.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-bengal-shelf.png" alt="The SHELF with the mug in mid-air after two pushes" loading="lazy"><figcaption>The SHELF with the mug in mid-air after two pushes</figcaption></figure></div>
+<p><em>Two pushes. The mug is already on its way down.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Voice:</strong> wild. Rough, hard-pressed, with a growl an octave underneath the note and a big swoop up to it.</li><li><strong>Quick to chatter:</strong> on the EARS the trill starts at 3 and the chatter at 6, and it chatters faster.</li><li><strong>Temper:</strong> short. The red line is at 5: growl from 5, hiss from 8, spit from 11. Two pushes clear a thing off the shelf, and it lands as hard as anything can.</li></ul>
+<h3 id="sphynx">SPHYNX</h3>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-sphynx.png" alt="BISCUIT as a Sphynx: enormous ears, no whiskers, wrinkles on its forehead and chest, a thin body and a whip of a tail" loading="lazy"><figcaption>BISCUIT as a Sphynx: enormous ears, no whiskers, wrinkles on its forehead and chest, a thin body and a whip of a tail</figcaption></figure></div>
+<p><em>SPHYNX. No fur. Look at the ears, the wrinkles, and the tail.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-sphynx-hungry.png" alt="The FOOD screen with both bowls empty and the Sphynx staring at them" loading="lazy"><figcaption>The FOOD screen with both bowls empty and the Sphynx staring at them</figcaption></figure></div>
+<p><em>Both bowls empty. Look where it is looking. It will tell you about this.</em></p>
+<p>&lt;/div&gt;</p>
+<ul><li><strong>Voice:</strong> thin and raspy, with breath in it. Its purr is faster and louder than a moggy's.</li><li><strong>Always hungry.</strong> It takes twelve spoonfuls to fill it, so use both bowls. The emptier the bowls, the quieter, rougher and more strained it gets, more than any other breed. Fed properly, it is as loud as a moggy.</li><li><strong>Temper:</strong> fairly easy. The red line is at 9.</li></ul>
+<h3 id="all-seven-side-by-side">All seven, side by side</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table: All seven, side by side (Breed, Red line, Growl, hiss, spit from, Pushes, Trill, chatter from, Spoonfuls to fill)"><table><thead><tr><th>Breed</th><th>Red line</th><th>Growl, hiss, spit from</th><th>Pushes</th><th>Trill, chatter from</th><th>Spoonfuls to fill</th></tr></thead><tbody><tr><td>MOGGY</td><td>8</td><td>8, 11, 14</td><td>4</td><td>5, 11</td><td>8</td></tr><tr><td>SIAMESE</td><td>7</td><td>7, 10, 13</td><td>3</td><td>5, 11</td><td>8</td></tr><tr><td>MAINE COON</td><td>10</td><td>10, 13, never</td><td>4</td><td>3, 13</td><td>11</td></tr><tr><td>PERSIAN</td><td>9</td><td>9, 12, 15</td><td>6</td><td>6, 13</td><td>5</td></tr><tr><td>RAGDOLL</td><td>14</td><td>14, never, never</td><td>5</td><td>5, 11</td><td>8</td></tr><tr><td>BENGAL</td><td>5</td><td>5, 8, 11</td><td>2</td><td>3, 6</td><td>8</td></tr><tr><td>SPHYNX</td><td>9</td><td>9, 12, 15</td><td>4</td><td>5, 11</td><td>12</td></tr></tbody></table></div>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/breed-coon-scratch.png" alt="The Maine Coon on its side: a ruff at the neck, tufts along the back, a thick tail" loading="lazy"><figcaption>The Maine Coon on its side: a ruff at the neck, tufts along the back, a thick tail</figcaption></figure></div>
+<p><em>MAINE COON on the rug.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-persian-scratch.png" alt="The Persian on its side: flat face, tufts along the back, a thick tail" loading="lazy"><figcaption>The Persian on its side: flat face, tufts along the back, a thick tail</figcaption></figure></div>
+<p><em>PERSIAN on the rug.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-ragdoll-scratch.png" alt="The Ragdoll on its side: mask and blaze, white paws" loading="lazy"><figcaption>The Ragdoll on its side: mask and blaze, white paws</figcaption></figure></div>
+<p><em>RAGDOLL on the rug. Look how far along the BELLY bar the red line is.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-bengal-scratch.png" alt="The Bengal on its side: pale-centred spots along its flank" loading="lazy"><figcaption>The Bengal on its side: pale-centred spots along its flank</figcaption></figure></div>
+<p><em>BENGAL on the rug. Look how early the red line comes.</em></p>
+<div class="figs"><figure class="shot"><img src="img/breed-sphynx-scratch.png" alt="The Sphynx on its side: wrinkles along its back, no whiskers, a thin tail" loading="lazy"><figcaption>The Sphynx on its side: wrinkles along its back, no whiskers, a thin tail</figcaption></figure></div>
+<p><em>SPHYNX on the rug.</em></p>
+<p>&lt;/div&gt;</p>
+<hr>
+<h2 id="s8"><span class="num">8</span>Meet the cats</h2>
+<p>Turn <strong>PRESET</strong>. There are eight cats, round and round. Each has its own coat, its own food, its own favourite place to be scratched, its own room and its own floor of the house. The bottom line says who has arrived.</p>
+<p>In each picture, look at the coat, the name bottom left, and what the cat says bottom right.</p>
+<p>&lt;div class="shots" markdown="1"&gt;</p>
+<div class="figs"><figure class="shot"><img src="img/cat-biscuit.png" alt="BISCUIT, a ginger tabby" loading="lazy"><figcaption>BISCUIT, a ginger tabby</figcaption></figure></div>
+<p><em>BISCUIT. Ginger tabby. A house cat on your lap, miaowing. Start here.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-marmite.png" alt="MARMITE, a black cat with yellow eyes" loading="lazy"><figcaption>MARMITE, a black cat with yellow eyes</figcaption></figure></div>
+<p><em>MARMITE. Black. A big tom yowling in the hallway at night. You either love him or you don't.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-duchess.png" alt="DUCHESS, a white cat with blue eyes" loading="lazy"><figcaption>DUCHESS, a white cat with blue eyes</figcaption></figure></div>
+<p><em>DUCHESS. White. Purrs on your lap, and only eats the top of the milk.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-socks.png" alt="SOCKS, a small black and white kitten" loading="lazy"><figcaption>SOCKS, a small black and white kitten</figcaption></figure></div>
+<p><em>SOCKS. Black and white. A kitten chirping from inside a cardboard box.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-gravy.png" alt="GRAVY, a brown tabby" loading="lazy"><figcaption>GRAVY, a brown tabby</figcaption></figure></div>
+<p><em>GRAVY. Brown tabby. It is 5 AM, he is in the bathroom, and he would like you to know.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-smokey.png" alt="SMOKEY, a large grey cat with orange eyes" loading="lazy"><figcaption>SMOKEY, a large grey cat with orange eyes</figcaption></figure></div>
+<p><em>SMOKEY. Grey. A big tom under the duvet, asking.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-pickle.png" alt="PICKLE, a small calico kitten" loading="lazy"><figcaption>PICKLE, a small calico kitten</figcaption></figure></div>
+<p><em>PICKLE. Calico. A kitten trilling in the bathroom.</em></p>
+<div class="figs"><figure class="shot"><img src="img/cat-nigel.png" alt="NIGEL, a cream cat with a dark face, ears, paws and tail" loading="lazy"><figcaption>NIGEL, a cream cat with a dark face, ears, paws and tail</figcaption></figure></div>
+<p><em>NIGEL. Cream with a dark face. Already past the red line, hissing in the hallway with the door ajar.</em></p>
+<p>&lt;/div&gt;</p>
+<p>Any cat can be changed into anything on the four screens. The names and coat colours stay. All eight come as moggies, NIGEL included, whatever he looks like: make any of them any breed on the ROOM screen.</p>
+<hr>
+<h2 id="s9"><span class="num">9</span>The sounds, and how to get each</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: The sounds, and how to get each (You want, Go to, Do this)"><table><thead><tr><th>You want</th><th>Go to</th><th>Do this</th></tr></thead><tbody><tr><td>A miaow</td><td>SCRATCH</td><td>Turn <strong>3</strong> (BACK). Press a key.</td></tr><tr><td>A long, drawn-out miaow</td><td>SCRATCH</td><td>Turn <strong>3</strong> up towards 15.</td></tr><tr><td>A kitten's mew</td><td>FOOD</td><td>Turn <strong>A</strong> to KITTEN. Tap a key briefly.</td></tr><tr><td>The 5 AM wail</td><td>FOOD</td><td>Turn <strong>A</strong> to 5 AM. Hold a key and wait.</td></tr><tr><td>A purr</td><td>SCRATCH</td><td>Turn <strong>1</strong> (CHIN). Hold a key.</td></tr><tr><td>A purr with a cry in it</td><td>SCRATCH</td><td>Turn <strong>A</strong> (BELLY), keeping the bar short of the red line. Hold a key.</td></tr><tr><td>A chirp</td><td>SCRATCH</td><td>Turn <strong>2</strong> (EARS) down to 4 or less. Tap a key.</td></tr><tr><td>A trill</td><td>SCRATCH</td><td>Turn <strong>2</strong> to between 5 and 10. Hold a key.</td></tr><tr><td>Chatter at a bird</td><td>SCRATCH</td><td>Turn <strong>2</strong> to 11 or more. Hold a key.</td></tr><tr><td>A yowl</td><td>SCRATCH</td><td>Turn <strong>4</strong> (TAIL). Hold a key, low down.</td></tr><tr><td>A growl</td><td>SCRATCH</td><td>Turn <strong>A</strong> (BELLY) just past the red line: 8 to 10. Hold a key.</td></tr><tr><td>A hiss</td><td>SCRATCH</td><td>Turn <strong>A</strong> to 11, 12 or 13. Hold a key.</td></tr><tr><td>A spit and a bite</td><td>SCRATCH</td><td>Turn <strong>A</strong> to 14 or 15. Press a key hard, then let go.</td></tr><tr><td>A crash</td><td>SHELF</td><td>Turn any knob four clicks to the right (two for a Bengal, six for a Persian).</td></tr><tr><td>A cat far off in a tiled room</td><td>ROOM</td><td>Turn <strong>1</strong> to BATHROOM and <strong>2</strong> up.</td></tr><tr><td>A chirrup that ends going up</td><td>ROOM, then SCRATCH</td><td>Turn <strong>A</strong> to MAINE COON. Hand on the BACK (<strong>3</strong>). Press a key.</td></tr><tr><td>A cat that answers back</td><td>ROOM, then SCRATCH</td><td>Turn <strong>A</strong> to SIAMESE. Hand on the BACK. Press a key, let go, and wait.</td></tr><tr><td>A hiss with hardly any provocation</td><td>ROOM, then SCRATCH</td><td>Turn <strong>A</strong> to BENGAL. Belly (<strong>A</strong>) to 8. Hold a key.</td></tr><tr><td>A cat that will not hiss whatever you do</td><td>ROOM</td><td>Turn <strong>A</strong> to RAGDOLL.</td></tr><tr><td>Several cats</td><td>Anywhere</td><td>Hold several keys.</td></tr><tr><td>Silence</td><td>Anywhere</td><td>Press <strong>HOME</strong>.</td></tr></tbody></table></div>
+<hr>
+<h2 id="s10"><span class="num">10</span>Saving, and what survives switching off</h2>
+<div class="figs"><figure class="shot"><img src="img/unsaved.png" alt="The bottom line shows BISCUIT with a small dot after the name, and UP 1" loading="lazy"><figcaption>The bottom line shows BISCUIT with a small dot after the name, and UP 1</figcaption></figure></div>
+<p><em>Look at the bottom line. The dot after BISCUIT means "changed, not saved". UP 1 means this cat lives one floor upstairs.</em></p>
+<ol><li>Change a cat however you like, on any screen.</li><li>Press <strong>SAVE</strong>. The cat will remember.</li><li>If you turn PRESET to another cat <strong>before</strong> pressing SAVE, your changes to this one are lost. So is anything unsaved when you switch off.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/saved.png" alt="The bottom line reads BISCUIT WILL REMEMBER" loading="lazy"><figcaption>The bottom line reads BISCUIT WILL REMEMBER</figcaption></figure></div>
+<p><em>SAVE was just pressed. Look at the bottom line.</em></p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Saving, and what survives switching off (Kept when you switch off, Not kept)"><table><thead><tr><th>Kept when you switch off</th><th>Not kept</th></tr></thead><tbody><tr><td>All eight cats, as last saved: who is eating, both tins and bowls, where your hand is and how much on all five places, the room, how far, the door, the floor of the house, the breed.</td><td>Anything changed since the last SAVE.</td></tr><tr><td>Which cat you were on when you last pressed SAVE.</td><td>What is on the floor: everything starts on the shelf.</td></tr><tr><td></td><td>Which screen you were on: it always starts on FOOD.</td></tr></tbody></table></div>
+<p>There is no way to rename a cat or change its coat's colours.</p>
+<p><strong>Cats saved before there were breeds are safe.</strong> If your FM-1 had the earlier version (when it was still called MOGGY) and you saved cats on it, they all come back exactly as you left them, each one a moggy.</p>
+<hr>
+<h2 id="s11"><span class="num">11</span>MIDI in</h2>
+<p>Plug the FM-1 into a computer by USB and the POCKET CATULATOR plays like any other instrument. It listens on every channel.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: MIDI in (Send, The cat)"><table><thead><tr><th>Send</th><th>The cat</th></tr></thead><tbody><tr><td>Notes</td><td>Sings them. Velocity is how insistent it is.</td></tr><tr><td>The notes C1, C#1, D1, D#1, E1 (numbers 24 to 28)</td><td>Knocks a thing off the shelf: mug, plant, keys, glass, phone.</td></tr><tr><td>Pitch bend</td><td>Bends up to two semitones each way.</td></tr><tr><td>Mod wheel (controller 1)</td><td>Scratches harder wherever your hand is. On the BELLY it pushes the cat past the red line.</td></tr><tr><td>Program change 0 to 7</td><td>Fetches that cat, BISCUIT to NIGEL.</td></tr><tr><td>Controller 120 or 123</td><td>Silence.</td></tr></tbody></table></div>
+<p>The FM-1's own keys also send their notes out over USB on channel 1. Over the same cable the FM-1 shows up as a sound card, so a computer can record the cat directly.</p>
+<hr>
+<h2 id="s12"><span class="num">12</span>For people who want the synth words</h2>
+<p>Everything above is true, and none of it uses a synth word. This section does.</p>
+<p>The POCKET CATULATOR is a small voice model: a pulse train like a vocal cord, plus breath noise, fed through three resonant filters (formants) that move the way a mouth does. Every sound is made this way. There are no recordings in it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: For people who want the synth words (Cat word, What it really is)"><table><thead><tr><th>Cat word</th><th>What it really is</th></tr></thead><tbody><tr><td>The six cats at once</td><td>Six-voice polyphony, oldest released voice stolen first.</td></tr><tr><td>How hard the key lands</td><td>Velocity: level, brightness, a more pressed pulse shape, a wider first formant.</td></tr><tr><td>WHO IS EATING</td><td>Formant scaling (as if the vocal tract were shorter or longer), octave shift, envelope speed, breath and roughness. Kitten: formants 30 % higher, +1 octave. Big tom: 20 % lower, −1 octave. 5 AM: nearly twice as slow, with a rolled start.</td></tr><tr><td>The breed</td><td>A second layer of the same kind on top of WHO IS EATING, with no pitch shift: formant scaling (Siamese +8 %, Sphynx +12 %, Maine Coon −16 %), envelope speed, level, breath, jitter and shimmer, nasality, how pressed the pulse is, vibrato depth, the depth of the pitch contour, a sub-octave (Bengal), purr rate and body resonance. Siamese: the miaow envelope retriggers once after release at 70 % velocity. Maine Coon: 24 Hz tremolo on the attack and a 3-semitone rise on release. It also moves three thresholds: the red line, the pushes on the shelf, and how many spoonfuls count as full level.</td></tr><tr><td>A tin</td><td>A timbre: pulse width (open quotient), spectral tilt, breath noise, formant sharpness and position, pulse-to-pulse jitter and shimmer, and a sub-octave.</td></tr><tr><td>Spoonfuls</td><td>Level, plus a little brightness. With two bowls, the crossfade between the two timbres; a second oscillator ten cents sharp is added, at the level of the emptier bowl against the fuller.</td></tr><tr><td>Where your hand is</td><td>Which envelope, pitch contour and formant path the voice follows.</td></tr><tr><td>How much</td><td>That shape's main parameter: miaow length, purr level, trill rate, chatter rate, yowl roughness.</td></tr><tr><td>MIAOW</td><td>Formants glide through four vowel shapes; pitch starts 3 semitones flat, reaches the key, falls 3.5 to 5.5 semitones on release (less for a hard key).</td></tr><tr><td>PURR</td><td>The same pulse train at about 21 to 27 pulses a second (a little faster for higher keys), amplitude breathing in and out about every 0.6 seconds. The key tunes a body resonance, not the pulse rate.</td></tr><tr><td>ASKING</td><td>The purr plus a second, pitched oscillator at the key.</td></tr><tr><td>The red line</td><td>Where the sound source changes from pitched pulses to something harsher. GROWL: the voice two octaves down with heavy jitter and a 23 Hz tremolo. HISS: noise only, band-passed from about 2 kHz upwards. SPIT: the hiss with a noise burst at note-on and another at note-off.</td></tr><tr><td>CHIRP, TRILL, CHATTER</td><td>A short pitch sweep up to the key; the same with 25 to 30 Hz tremolo; repeated short notes 8 to 11 times a second with a click.</td></tr><tr><td>YOWL</td><td>A slow rise from 7 semitones below, vibrato, formants swinging between two vowels.</td></tr><tr><td>MUG on the floor</td><td>Overdrive.</td></tr><tr><td>PLANT on the floor</td><td>Sample-rate and bit reduction.</td></tr><tr><td>KEYS on the floor</td><td>Ring modulation at 1430 Hz.</td></tr><tr><td>GLASS on the floor</td><td>A feedback delay of 172 ms with the lows removed.</td></tr><tr><td>PHONE on the floor</td><td>A band-pass of roughly 400 to 3000 Hz, with clipping.</td></tr><tr><td>A crash</td><td>A one-shot: decaying sine partials and filtered noise, different for each material, 0.4 seconds after the push.</td></tr><tr><td>The room</td><td>A reverb. Lap: almost none. Box: three short comb filters, no tail. Bathroom: about 1.2 seconds, bright. Hallway: about 2.1 seconds, dark, plus one 140 ms echo. Duvet: a low-pass at 900 Hz, no reverb.</td></tr><tr><td>HOW FAR</td><td>Dry level down, reverb level up.</td></tr><tr><td>DOOR</td><td>A low-pass filter sliding from 17 kHz down to about 900 Hz, and up to 20 % less level.</td></tr><tr><td>Upstairs, downstairs</td><td>Octave shift, ±2.</td></tr><tr><td>A cat</td><td>A preset.</td></tr><tr><td>HOW BUSY</td><td>Audio processing load.</td></tr></tbody></table></div>
+<hr>
+<h2 id="s13"><span class="num">13</span>What to know</h2>
+<ul><li><strong>The version before the breeds has run on a real FM-1</strong> (1 December 2026), and its owner liked it, the hiss most of all. <strong>This version, with the breeds, has not.</strong> It has run in a simulator on a Mac, and in an emulator of the FM-1's chip, where it starts up, draws these screens and makes sound. Every picture in this guide is from the simulator.</li><li><strong>Nobody has heard the six new breeds.</strong> The moggy sounds exactly as it did before: the simulator's recordings of it are the same, sample for sample. The breeds were set by reasoning and by measurement (a Siamese is longer, louder and more nasal; a Maine Coon's purr is slower and lower), not by ear, and not from measurements of those breeds: none were found. They may need tuning.</li><li><strong>The moggy's sounds were built from published measurements of real cats</strong> (how long a miaow is, how its pitch rises and falls, how fast a purr pulses) and then measured again, and the numbers agree. Numbers are not ears.</li><li><strong>The purr is mostly very low.</strong> Through headphones or a speaker with some bass it should be a purr. Through the FM-1's own small speaker it may be mostly a buzz.</li><li><strong>The hiss, growl, chirp and chatter are educated guesses.</strong> No measurements of those were found to copy.</li><li><strong>How the keys feel is untested.</strong> "Press harder" depends on the FM-1's key sensing, which only a real one can show.</li><li><strong>This guide cannot show</strong> sound, the lights on the buttons, or the HOW BUSY number: in the simulator it always reads 0 %.</li><li><strong>The name.</strong> It was MOGGY while it was being made. It is the POCKET CATULATOR now.</li></ul>
+<p>If the cat ever seems stuck, press HOME. To put a different firmware on the FM-1, or M-VAVE's own back, hold <strong>OCT−</strong> while switching on: that starts the updater by itself.</p>
+</main>
+</div>
+</body>
+</html>
