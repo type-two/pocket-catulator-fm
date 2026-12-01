@@ -1,0 +1,81 @@
+# ROOM: where the cat is (1), how far off (2), and the door between you (3)
+master 4096
+wait 600
+tap LFO
+expect screen 3
+expect room 0
+expect far 1
+expect door 0
+listen
+turn K1 1
+expect room 1
+expect dirty 1
+said WHERE CARDBOARD BOX
+turn K1 3
+expect room 4
+turn K1 1
+expect room 0
+turn K1 -1
+expect room 4
+said WHERE UNDER THE DUVET
+# under the duvet nothing rings on: quiet at once after the call
+turn K2 -1
+key 19 down 100
+wait 400
+key 19 up
+wait 700
+peakreset
+wait 300
+expect peak_db_max -60
+# the hallway at night, far off: it rings on long after
+turn K1 -1
+expect room 3
+turn K2 6
+expect far 6
+turn K2 5
+expect far 8
+said HOW FAR MILES AWAY
+key 19 down 100
+wait 400
+key 19 up
+wait 900
+peakreset
+wait 300
+expect peak_db_min -45
+shot hall.png
+wait 4000
+# how far: 0 to 8
+turn K2 -9
+expect far 0
+said HOW FAR RIGHT HERE
+# the door: 0 wide open to 8 shut; shut is much quieter and duller
+turn K1 -3
+expect room 0
+peakreset
+key 19 down 100
+wait 500
+expect peak_db_min -16
+key 19 up
+wait 1000
+turn K3 3
+expect door 3
+said THE DOOR AJAR
+turn K3 9
+expect door 8
+said THE DOOR SHUT
+shot door-shut.png
+peakreset
+key 19 down 100
+wait 500
+expect peak_db_max -18
+expect peak_db_min -40
+key 19 up
+wait 1000
+turn K3 -9
+expect door 0
+# the fourth knob and A do nothing here
+turn K4 2
+turn ALGO 2
+expect room 0
+expect far 0
+expect door 0

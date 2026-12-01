@@ -1,0 +1,172 @@
+# The POCKET CATULATOR in the host simulator: ./build.sh cats host runs this and the other scripts here (but screens.txt).
+# What it starts as, the keys, four cats and more at once, the floors, the screens, MIDI in and out, PLAY, HOME.
+master 4096
+wait 600
+expect screen 0
+expect cat 0
+expect who 1
+expect call 0
+expect dirty 0
+listen
+wait 2100
+said POCKET CATULATOR. FOOD. BISCUIT, HOUSE CAT. MIAOW
+# a key: one cat, its note out over USB (key 7 is C4, MIDI 60)
+out
+peakreset
+key 7 down
+wait 250
+expect voices 1
+expect sounding 0
+expect mouth >20
+expect_out USB 90 3C 64
+expect peak_db_min -30
+key 7 up
+wait 50
+expect_out USB 80 3C 00
+wait 900
+expect voices 0
+# four cats at once, then six
+key 2 down
+key 6 down
+key 9 down
+key 14 down
+wait 250
+expect voices 4
+key 16 down
+key 19 down
+wait 150
+expect voices 6
+peakreset
+wait 200
+expect peak_db_max -0.5
+key 2 up
+key 6 up
+key 9 up
+key 14 up
+key 16 up
+key 19 up
+wait 1000
+expect voices 0
+# the floors of the house: OCT+ and OCT- move every key up or down
+tap OCT+
+expect octave 1
+expect dirty 1
+said UPSTAIRS 1
+out
+key 7 down
+wait 60
+key 7 up
+wait 60
+expect_out USB 80 48 00
+tap OCT-
+expect octave 0
+said GROUND FLOOR
+tap OCT-
+tap OCT-
+tap OCT-
+expect octave -2
+said DOWNSTAIRS 2
+tap OCT+
+tap OCT+
+wait 900
+# the four screens: their buttons, and SELECT
+tap SEL
+expect screen 1
+said SCRATCH
+tap ENV
+expect screen 2
+tap LFO
+expect screen 3
+tap FX
+expect screen 0
+turn SELECT 1
+expect screen 1
+turn SELECT -2
+expect screen 3
+said ROOM
+tap FX
+# MIDI in: notes, the wheel, a bend, another cat by program change, a thing knocked off, all notes off
+midi 90 3C 64
+wait 80
+expect voices 1
+midi 80 3C 00
+wait 1000
+expect voices 0
+midi B0 01 7F
+wait 40
+expect wheel 127
+midi B0 01 00
+wait 40
+expect wheel 0
+midi E0 00 60
+midi 90 45 64
+wait 300
+midi B0 7B 00
+wait 100
+expect voices 0
+midi E0 00 40
+midi C0 03
+wait 60
+expect cat 3
+expect who 0
+said SOCKS KITTEN
+midi C0 00
+wait 60
+expect cat 0
+midi 90 18 64
+wait 60
+expect off 1
+midi 80 18 00
+# HOME: told off. Everything back on the shelf, and quiet
+key 7 down
+wait 100
+tap HOME
+said NO! BAD CAT
+expect off 0
+key 7 up
+wait 1000
+expect voices 0
+# PLAY: the cat plays by itself, then everything is as it was
+tap PLAY
+expect playing 1
+said BISCUIT HAS THE ZOOMIES
+wait 1500
+expect voices >0
+expect screen 1
+wait 6000
+expect purring 0
+wait 2500
+expect purring >10
+wait 5000
+expect hissing >10
+wait 7000
+expect playing 0
+expect screen 0
+expect zone 2
+expect amt2 5
+expect off 0
+expect dirty 0
+wait 1500
+expect voices 0
+# a key stops it
+tap PLAY
+wait 500
+key 7 down
+wait 50
+expect playing 0
+key 7 up
+wait 1000
+# a knob stops it too, and changes nothing that time
+tap PLAY
+wait 500
+turn K1 1
+expect playing 0
+expect tin0 0
+expect dirty 0
+expect screen 0
+wait 1000
+# REC held: how busy the FM-1 is (a number, no check here)
+press REC
+wait 200
+shot busy.png
+release REC

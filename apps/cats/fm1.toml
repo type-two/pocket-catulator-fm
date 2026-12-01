@@ -1,0 +1,22 @@
+# POCKET CATULATOR (apps/cats): build settings (base/tools/build.py)
+name = "CATULATOR"               # APP_NAME is in app.h; this names the build's files
+id_prefix = "FM-1_35"          # package identity (each firmware its own): dev FM-1_1100, releases FM-1_11XXYYZZ
+usb_manufacturer = "monster"
+usb_product = "POCKET CATULATOR"
+o2 = ["cat_engine.c"]         # the cat voice, compiled at -O2
+words = "words.tsv"
+ble = true                     # no Bluetooth here: build.sh passes --no-ble; left true so the package keeps the -usb name tools/emu.sh looks for
+ble_central = false            # and the FM-1 connects to Bluetooth MIDI devices too
+companion = false              # the companion services: the saved settings as a file for a page (app.h APP_FILE_OBJS)
+# the site (tools/make_site.py, tools/publish_site.sh)
+tagline = "a synth that only makes cat noises"
+repo = "https://github.com/type-two/pocket-catulator-fm"
+licence = "Apache-2.0"
+credits = "Made by Monster Robot Soft (Apache-2.0). Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0)."
+# firmware.json, for firmware hubs (docs/FIRMWARE-JSON.md): the build writes it from these and the keys above
+author = "Monster Robot Soft"
+description = "A synth that only makes cat noises: miaows, purrs, chirps, yowls, growls and hisses, all synthesised, from seven breeds of cat. You feed it, scratch it, let it knock things off a shelf and choose which room it is in; no control is a synth word."
+tags = ["synth", "utility"]    # from the list in docs/FIRMWARE-JSON.md; the build refuses another
+install = "https://type-two.github.io/pocket-catulator-fm/install/"
+site = "https://type-two.github.io/pocket-catulator-fm/"
+screenshot = "docs/img/scratch-chin-purr.png"   # for the hubs' cards: a square PNG, at least 240 x 240, in your repository

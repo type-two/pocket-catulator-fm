@@ -1,0 +1,206 @@
+# The same phrase on each breed in turn, into one WAV to listen to: build/host/breeds.wav (./build.sh cats host).
+# BISCUIT as it comes (a house cat on your lap, tuna in the bowl), the belly scratched to 12 for all of them.
+# Each breed: three miaows (A4, C5, and E5 held), a purr on C4, then C4 with the hand on the belly: at 12 a moggy
+# hisses, a Maine Coon only growls, a Ragdoll is still asking and a Bengal spits. Order: moggy, Siamese, Maine Coon,
+# Persian, Ragdoll, Bengal, Sphynx; about 9.5 s each.
+master 4096
+wait 600
+tap SEL
+turn ALGO 1
+turn ALGO 7
+expect amt4 12
+turn K3 1
+wav breeds.wav
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 8
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+tap LFO
+turn ALGO 1
+expect breed 1
+tap SEL
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 8
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+tap LFO
+turn ALGO 1
+expect breed 2
+tap SEL
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 7
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+tap LFO
+turn ALGO 1
+expect breed 3
+tap SEL
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 8
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+tap LFO
+turn ALGO 1
+expect breed 4
+tap SEL
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 6
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+tap LFO
+turn ALGO 1
+expect breed 5
+tap SEL
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 9
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+tap LFO
+turn ALGO 1
+expect breed 6
+tap SEL
+key 16 down 100
+wait 450
+key 16 up
+wait 250
+key 19 down 105
+wait 450
+key 19 up
+wait 250
+key 23 down 115
+wait 900
+key 23 up
+wait 2000
+turn K1 1
+key 7 down 100
+wait 2200
+key 7 up
+wait 500
+turn ALGO 1
+expect call 8
+key 7 down 110
+wait 1200
+key 7 up
+wait 700
+turn K3 1
+wavstop

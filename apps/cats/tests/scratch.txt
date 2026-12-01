@@ -1,0 +1,122 @@
+# SCRATCH: five places for your hand (1 chin, 2 ears, 3 back, 4 tail, A belly); where it is says what the cat does,
+# how much says how. The belly has a red line at 8.
+master 4096
+wait 600
+tap SEL
+expect screen 1
+expect zone 2
+expect amt2 5
+expect call 0
+# the hand is on the back: its knob changes how much at once
+turn K3 2
+expect amt2 7
+expect dirty 1
+# another place: the first click only moves your hand there
+listen
+turn K1 1
+expect zone 0
+expect amt0 8
+expect call 1
+said CHIN PURR
+turn K1 2
+expect amt0 10
+turn K1 9
+expect amt0 15
+turn K1 -3
+expect amt0 12
+# the chin: a purr for as long as the key is held
+key 7 down
+wait 1500
+expect voices 1
+expect sounding 1
+expect purring >10
+expect hissing 0
+wait 2500
+expect purring >10
+shot purr.png
+key 7 up
+wait 700
+expect voices 0
+# the belly, under the line: a purr with a cry in it
+turn ALGO 1
+expect zone 4
+expect amt4 5
+expect call 6
+said BELLY ASKING
+key 9 down
+wait 800
+expect purring >5
+# ... and the wheel pushes past the red line under the held key: the purr turns into a hiss
+midi B0 01 40
+wait 400
+expect amount 13
+expect call 8
+expect sounding 8
+expect hissing >10
+expect purring 0
+shot hiss.png
+midi B0 01 00
+wait 500
+expect call 6
+expect purring >5
+key 9 up
+wait 700
+# past the line by the knob: growl, hiss, spit
+turn ALGO 3
+expect amt4 8
+expect call 7
+said BELLY GROWL
+key 9 down
+wait 400
+expect sounding 7
+key 9 up
+wait 500
+turn ALGO 3
+expect call 8
+turn ALGO 3
+expect amt4 14
+expect call 9
+said BELLY SPIT
+turn ALGO 5
+expect amt4 15
+key 9 down 120
+wait 300
+expect hissing >10
+key 9 up
+wait 400
+expect voices 0
+# the ears: a chirp is over by itself, a trill and chatter last as long as the key
+turn K2 1
+expect zone 1
+expect call 2
+key 19 down
+wait 500
+expect voices 0
+key 19 up
+turn K2 3
+expect amt1 6
+expect call 3
+key 19 down
+wait 500
+expect voices 1
+key 19 up
+wait 400
+turn K2 5
+expect call 4
+said EARS CHATTER
+key 19 down
+wait 600
+expect voices 1
+key 19 up
+wait 400
+expect voices 0
+# the tail: a yowl
+turn K4 1
+expect zone 3
+expect call 5
+key 12 down
+wait 600
+expect mouth >10
+key 12 up
+wait 1500
+expect voices 0

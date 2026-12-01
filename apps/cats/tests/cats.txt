@@ -1,0 +1,111 @@
+# The eight cats (PRESET), SAVE, and what is kept across a restart
+master 4096
+wait 600
+expect cat 0
+listen
+turn PRESET 1
+expect cat 1
+expect who 2
+expect zone 3
+expect room 3
+said MARMITE BIG TOM
+turn PRESET -2
+expect cat 7
+turn PRESET 1
+expect cat 0
+# change BISCUIT on every screen
+turn ALGO 1
+expect who 2
+turn K1 2
+turn K2 -2
+tap SEL
+turn K2 1
+turn K2 4
+tap LFO
+turn K1 2
+turn K2 3
+turn K3 2
+tap OCT+
+expect tin0 2
+expect fill0 3
+expect zone 1
+expect amt1 7
+expect room 2
+expect far 4
+expect door 2
+expect octave 1
+expect dirty 1
+# unsaved, another cat and back: BISCUIT is as it was saved (as it came)
+turn PRESET 1
+turn PRESET -1
+expect cat 0
+expect who 1
+expect tin0 0
+expect room 0
+expect dirty 0
+# again, and saved this time
+tap FX
+turn ALGO 1
+turn K1 2
+turn K2 -2
+tap SEL
+turn K2 1
+turn K2 4
+tap LFO
+turn K1 2
+turn K2 3
+turn K3 2
+tap OCT+
+tap SAVE
+said BISCUIT WILL REMEMBER
+expect dirty 0
+expect store_writes 1
+turn PRESET 1
+turn PRESET -1
+expect who 2
+expect tin0 2
+# a second cat changed and saved; it is the one that comes back after a restart
+turn PRESET 3
+expect cat 3
+tap SEL
+turn K1 1
+turn K1 -4
+expect zone 0
+expect amt0 2
+tap SAVE
+expect store_writes 2
+# an unsaved change is lost at a restart
+turn K1 5
+expect amt0 7
+reboot
+wait 700
+expect cat 3
+expect zone 0
+expect amt0 2
+expect dirty 0
+expect screen 0
+turn PRESET -3
+expect cat 0
+expect who 2
+expect tin0 2
+expect fill0 3
+expect zone 1
+expect amt1 7
+expect room 2
+expect far 4
+expect door 2
+expect octave 1
+# the others are as they came
+turn PRESET 5
+expect cat 5
+expect who 2
+expect zone 4
+expect amt4 5
+expect room 4
+# and it still sounds
+key 7 down
+wait 600
+expect voices 1
+expect purring >5
+key 7 up
+wait 800

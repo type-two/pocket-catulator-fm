@@ -1,0 +1,213 @@
+# The seven breeds (ROOM, knob A): each sounds different from the moggy, and each has its own temper.
+# "expect fp_new 1" starts the simulator's ear afresh, "fp_keep" keeps what it heard, "fp_diff" says how far the next
+# is from that (%: the largest difference of loudness, brightness, zero crossings and length).
+master 4096
+wait 600
+expect breed 0
+expect line 8
+# the moggy's miaow, C5 held 0.7 s: what every breed is compared with
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_keep 1
+expect fp_ms <1300
+listen
+# ---- SIAMESE: loud, through the nose, and it answers back (a second miaow after you let go)
+tap LFO
+turn ALGO 1
+said WHAT KIND SIAMESE
+expect breed 1
+expect dirty 1
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_diff >15
+expect fp_ms >1700
+expect fp_bright >260
+# touchy: the red line is at 7, where a moggy still asks
+expect line 7
+turn ALGO 1
+expect call 6
+turn ALGO 2
+expect amt4 7
+expect call 7
+turn ALGO -2
+# three pushes and the mug is off
+tap ENV
+turn K1 2
+expect off 0
+turn K1 1
+expect off 1
+tap HOME
+expect off 0
+tap SEL
+turn K3 1
+# ---- MAINE COON: it chirrups, trills at anything, purrs deep, and is patient
+tap LFO
+turn ALGO 1
+said WHAT KIND MAINE COON
+expect breed 2
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_diff >15
+turn K3 1
+said BACK CHIRRUP
+turn K3 -1
+expect line 10
+turn ALGO 1
+turn ALGO 4
+expect amt4 9
+expect call 6
+turn ALGO -4
+turn K2 1
+expect amt1 3
+expect call 3
+turn K1 1
+expect fp_new 1
+key 7 down 100
+wait 2500
+key 7 up
+wait 800
+expect fp_zc <1000
+turn K3 1
+# ---- PERSIAN: quiet; it takes six pushes to get a thing off the shelf
+tap LFO
+turn ALGO 1
+said WHAT KIND PERSIAN
+expect breed 3
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_diff >15
+expect fp_loud <50
+expect line 9
+tap ENV
+turn K1 5
+expect nudge0 5
+expect off 0
+turn K1 1
+expect off 1
+tap HOME
+tap SEL
+# ---- RAGDOLL: floppy; the red line is at 14, and it never gets as far as a hiss
+tap LFO
+turn ALGO 1
+said WHAT KIND RAGDOLL
+expect breed 4
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_diff >15
+expect line 14
+turn ALGO 1
+turn ALGO 8
+expect amt4 13
+expect call 6
+turn ALGO 2
+expect amt4 15
+expect call 7
+turn ALGO -10
+turn K3 1
+# ---- BENGAL: wild; growls at 5, hisses at 8, chatters early, clears the shelf in two pushes
+tap LFO
+turn ALGO 1
+said WHAT KIND BENGAL
+expect breed 5
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_diff >15
+expect line 5
+turn ALGO 1
+expect amt4 5
+expect call 7
+turn ALGO 3
+expect call 8
+key 7 down 100
+wait 500
+expect hissing >5
+key 7 up
+wait 600
+turn ALGO -3
+turn K2 1
+expect call 3
+turn K2 3
+expect amt1 6
+expect call 4
+turn K2 -3
+tap ENV
+turn K1 1
+expect off 0
+turn K1 1
+expect off 1
+tap HOME
+tap SEL
+turn K3 1
+# ---- SPHYNX: raspy and hungry; five spoonfuls are not enough, twelve are
+tap LFO
+turn ALGO 1
+said WHAT KIND SPHYNX
+expect breed 6
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_diff >15
+expect fp_loud <60
+tap FX
+turn K2 3
+turn K4 4
+expect fill0 8
+expect fill1 4
+tap SEL
+expect fp_new 1
+key 19 down 100
+wait 700
+key 19 up
+wait 2200
+expect fp_loud >68
+# the breed is part of the cat: saved with it, and there after a restart; the next cat is still a moggy
+tap SAVE
+expect dirty 0
+reboot
+wait 700
+expect cat 0
+expect breed 6
+expect line 9
+turn PRESET 1
+said MARMITE BIG TOM
+expect breed 0
+# an unsaved breed goes when you pick another cat
+tap LFO
+turn ALGO 2
+expect breed 2
+turn PRESET -1
+said BISCUIT SPHYNX
+turn PRESET 1
+expect breed 0
+# round the other way from the moggy: the last breed
+turn ALGO -1
+expect breed 6
+turn ALGO 1
+expect breed 0

@@ -1,0 +1,74 @@
+# SHELF: five things (A phone, 1 mug, 2 plant, 3 keys, 4 glass). Four pushes and a thing is on the floor: a crash, and
+# the voice changes until someone picks it up (30 s) or the cat is told off (HOME). Bits of "off": 1 mug, 2 plant,
+# 4 keys, 8 glass, 16 phone.
+master 4096
+wait 600
+tap ENV
+expect screen 2
+expect off 0
+listen
+turn K1 1
+expect nudge0 1
+said MUG A LITTLE PUSH
+turn K1 2
+expect nudge0 3
+said MUG NEARLY...
+shot nearly.png
+# pulled back from the edge
+turn K1 -3
+expect nudge0 0
+said MUG SAFE
+expect off 0
+# over it goes
+peakreset
+turn K1 4
+expect off 1
+expect nudge0 0
+said MUG SPILT TEA
+wait 300
+shot falling.png
+wait 500
+expect peak_db_min -24
+# on the floor it cannot be pushed
+turn K1 1
+said MUG IS ON THE FLOOR
+expect off 1
+# the others
+turn K2 4
+expect off 3
+turn K3 4
+expect off 7
+turn K4 4
+expect off 15
+turn ALGO 4
+expect off 31
+said PHONE CRACKED CALL
+wait 1200
+shot floor.png
+# the cat still sings with everything on the floor
+key 19 down
+wait 400
+expect voices 1
+key 19 up
+wait 1000
+# told off: all back at once
+tap HOME
+expect off 0
+said NO! BAD CAT
+shot told-off.png
+wait 1700
+# or someone picks a thing up after half a minute
+turn K3 4
+expect off 4
+wait 29000
+expect off 4
+wait 1500
+expect off 0
+# a thing knocked off over MIDI (C1 .. E1)
+midi 90 1B 64
+wait 80
+expect off 8
+tap HOME
+expect off 0
+# the shelf is not part of a cat: nothing to save
+expect dirty 0

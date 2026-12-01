@@ -1,0 +1,192 @@
+# Every sound into a WAV, to be measured (tools/measure.py): ./build.sh cats host, then from the repository's top
+#   apps/cats/build/host/catulator_host apps/cats/tests/sounds.txt apps/cats/build/sounds
+# BISCUIT as it comes: a house cat, the hand on its back, on your lap. Key 19 is C5.
+master 4096
+wait 600
+tap SEL
+wav miaow.wav
+key 19 down 100
+wait 700
+key 19 up
+wait 800
+wavstop
+wav miaow-tap.wav
+key 19 down 100
+wait 40
+key 19 up
+wait 900
+wavstop
+wav miaow-soft.wav
+key 19 down 30
+wait 700
+key 19 up
+wait 800
+wavstop
+wav miaow-a4.wav
+key 16 down 100
+wait 700
+key 16 up
+wait 800
+wavstop
+tap FX
+turn ALGO -1
+wav miaow-kitten.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 700
+wavstop
+turn ALGO 2
+wav miaow-tom.wav
+key 19 down 100
+wait 900
+key 19 up
+wait 900
+wavstop
+turn ALGO 1
+wav miaow-5am.wav
+key 19 down 110
+wait 2400
+key 19 up
+wait 1200
+wavstop
+turn ALGO -2
+tap SEL
+# chin: the purr, held 6 s
+turn K1 1
+wav purr.wav
+key 7 down 100
+wait 6000
+key 7 up
+wait 500
+wavstop
+# ears: a chirp (3), a trill (8), chatter (13)
+turn K2 1
+wav chirp.wav
+key 19 down 100
+wait 60
+key 19 up
+wait 500
+wavstop
+turn K2 5
+wav trill.wav
+key 19 down 100
+wait 700
+key 19 up
+wait 500
+wavstop
+turn K2 5
+wav chatter.wav
+key 19 down 100
+wait 1500
+key 19 up
+wait 400
+wavstop
+# tail: the yowl
+turn K4 1
+wav yowl.wav
+key 12 down 110
+wait 2200
+key 12 up
+wait 1200
+wavstop
+# belly: asking (5), then past the red line: growl (9), hiss (12), spit and bite (15)
+turn ALGO 1
+wav asking.wav
+key 12 down 100
+wait 4000
+key 12 up
+wait 500
+wavstop
+turn ALGO 4
+wav growl.wav
+key 12 down 100
+wait 1500
+key 12 up
+wait 500
+wavstop
+turn ALGO 3
+wav hiss.wav
+key 12 down 100
+wait 1200
+key 12 up
+wait 500
+wavstop
+turn ALGO 3
+wav spit.wav
+key 12 down 120
+wait 500
+key 12 up
+wait 500
+wavstop
+# the shelf: each thing's fall and crash
+tap ENV
+wav knock-mug.wav
+turn K1 4 10
+wait 1800
+wavstop
+wav knock-plant.wav
+turn K2 4 10
+wait 1800
+wavstop
+wav knock-keys.wav
+turn K3 4 10
+wait 1800
+wavstop
+wav knock-glass.wav
+turn K4 4 10
+wait 1800
+wavstop
+wav knock-phone.wav
+turn ALGO 4 10
+wait 1900
+wavstop
+tap HOME
+wait 300
+# the rooms: the same miaow in each, a little way off
+tap SEL
+turn K3 1
+tap LFO
+turn K2 3
+wav room-lap.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 2500
+wavstop
+turn K1 1
+wav room-box.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 2500
+wavstop
+turn K1 1
+wav room-bath.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 2500
+wavstop
+turn K1 1
+wav room-hall.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 3500
+wavstop
+turn K1 1
+wav room-duvet.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 2500
+wavstop
+turn K1 1
+turn K3 8
+wav door-shut.wav
+key 19 down 100
+wait 500
+key 19 up
+wait 1500
+wavstop

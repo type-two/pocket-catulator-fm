@@ -1,0 +1,63 @@
+# Cats saved by the version before there were breeds must still load, every one of them a moggy.
+# unit-3500.flash is a whole flash written by the 2026-11-30 build (package FM-1_3500) in the simulator, after
+# three cats were changed and saved there: BISCUIT on every screen, SOCKS's chin, NIGEL's belly. NIGEL was the cat
+# showing when it was saved.
+master 4096
+wait 600
+flash_load apps/cats/tests/unit-3500.flash
+reboot
+wait 700
+expect cat 7
+expect breed 0
+expect zone 4
+expect amt4 15
+expect call 9
+expect dirty 0
+turn PRESET 1
+expect cat 0
+expect breed 0
+expect who 2
+expect tin0 2
+expect fill0 3
+expect zone 1
+expect amt1 7
+expect room 2
+expect far 4
+expect door 2
+expect octave 1
+turn PRESET 1
+expect breed 0
+expect who 2
+expect zone 3
+turn PRESET 1
+expect breed 0
+turn PRESET 1
+expect cat 3
+expect breed 0
+expect zone 0
+expect amt0 2
+turn PRESET 1
+expect breed 0
+turn PRESET 1
+expect breed 0
+expect who 2
+expect zone 4
+turn PRESET 1
+expect cat 6
+expect breed 0
+# one of them made a Siamese and saved: the others are untouched, and it all comes back
+tap LFO
+turn ALGO 1
+expect breed 1
+tap SAVE
+reboot
+wait 700
+expect cat 6
+expect breed 1
+turn PRESET 1
+expect breed 0
+expect amt4 15
+turn PRESET 1
+expect who 2
+expect tin0 2
+expect breed 0
