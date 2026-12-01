@@ -8,6 +8,8 @@ in. No control is a synth word.
 
 This is version {{VERSION}}. You install it at your own risk, and the installer can put M-VAVE's own firmware back.
 
+**Which firmware does my FM-1 need first?** We recommend M-VAVE's own version 016, the current one: that is what this was installed over and tested on. If yours is older, update it first with M-VAVE's M-UPGRADE. Older versions may well work, but we haven't tried them. After that, updates and the other Monster Robot Soft firmwares install straight over each other.
+
 - [Try it in the browser](emu/). Play it right here, with sound. It runs the same code as the FM-1, so you don't
   need one to hear it.
 - [Install](install/) it from Chrome or Edge, with the FM-1 connected by USB.
