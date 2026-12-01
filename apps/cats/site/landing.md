@@ -8,6 +8,9 @@ in. No control is a synth word.
 
 This is version {{VERSION}}. You install it at your own risk, and the installer can put M-VAVE's own firmware back.
 
+- [Try it in the browser](emu/). Play it right here, with sound. It runs the same code as the FM-1, so you don't
+  need one to hear it.
+- [Install](install/) it from Chrome or Edge, with the FM-1 connected by USB.
 - The [Manual](manual/) explains the four screens and what each control really does.
 - [Download {{PKG}}](firmware/{{PKG}}) to use the command-line installer: `python3 tools/fm1_install.py {{PKG}}`.
 - Made by Monster Robot Soft. The [source](https://github.com/type-two/pocket-catulator-fm) is under Apache-2.0: use it and change it as you like, and keep the credit. It is built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0).
